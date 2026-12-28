@@ -1,0 +1,10 @@
+Contact: https://github.com/yhbcode000/public-good-intel-hub/security/advisories/new
+Contact: https://blog.yhbcode000.tech/public-good-intel-hub/faq.md
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://blog.yhbcode000.tech/public-good-intel-hub/.well-known/security.txt
+Policy: https://github.com/yhbcode000/public-good-intel-hub/blob/main/SECURITY.md
+Acknowledgments: https://github.com/yhbcode000/public-good-intel-hub/blob/main/SECURITY.md
+
+# Report undisclosed vulnerabilities, private data, or credentials privately.
+# Do not open a public issue, and do not repeat the details in a comment.
