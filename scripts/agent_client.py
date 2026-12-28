@@ -180,13 +180,15 @@ def build_body(fields):
     return "\n".join(lines)
 
 
-def build_payload(repo, fields):
+def build_payload(repo, fields, include_labels=True):
     title = "[%s] %s" % (fields["type"], fields["summary"].strip()[:40])
     payload = {
         "title": title,
         "body": build_body(fields),
         "labels": ["type:%s" % fields["type"], "lifecycle:triage"],
     }
+    if not include_labels:
+        payload.pop("labels")
     return {"repo": repo, "payload": payload}
 
 
@@ -253,6 +255,8 @@ def add_issue_args(parser):
                         choices=("report", "dataset-pointer", "collaboration-match", "other"))
     parser.add_argument("--ack", action="store_true",
                         help="confirm no private data, exploit detail, credentials, or illegal trade")
+    parser.add_argument("--no-labels", action="store_true",
+                        help="omit the labels array, for accounts that cannot set labels")
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--json", action="store_true", dest="as_json")
 
@@ -331,7 +335,7 @@ def main(argv=None):
         return 2
 
     if args.command == "draft":
-        result = build_payload(args.repo, fields)
+        result = build_payload(args.repo, fields, include_labels=not args.no_labels)
         text = json.dumps(result, ensure_ascii=False, indent=2)
         if args.out:
             with open(args.out, "w", encoding="utf-8") as fh:
@@ -345,7 +349,7 @@ def main(argv=None):
     if not token:
         print("error: GITHUB_TOKEN is required for 'create'", file=sys.stderr)
         return 2
-    result = build_payload(args.repo, fields)
+    result = build_payload(args.repo, fields, include_labels=not args.no_labels)
     created = create_issue(args.repo, result["payload"], token)
     print(created.get("html_url", json.dumps(created, ensure_ascii=False)))
     return 0
